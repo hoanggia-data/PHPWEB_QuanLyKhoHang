@@ -1,0 +1,23 @@
+/* manager/assets/css/manager_style.css */
+body { overflow-x: hidden; }
+#wrapperManager { display: flex; min-height: calc(100vh - 56px); } /* 56px là footer */
+#sidebar-wrapper-manager {
+    min-height: 100vh; width: 250px; margin-left: -250px;
+    transition: margin .25s ease-out; background-color: #2c3e50; /* Màu khác admin */
+    border-right: 1px solid rgba(0,0,0,.1);
+}
+#sidebar-wrapper-manager .sidebar-heading { padding: 0.875rem 1.25rem; font-size: 1.1rem; }
+#sidebar-wrapper-manager .list-group-item { border: none; border-radius: 0; color: rgba(255,255,255,.8); }
+#sidebar-wrapper-manager .list-group-item:hover,
+#sidebar-wrapper-manager .list-group-item.active { background-color: #3498db; color: #fff; } /* Màu active khác */
+
+#page-content-wrapper-manager { min-width: 0; width: 100%; transition: margin .25s ease-out; background-color: #ecf0f1; }
+#wrapperManager.toggled #sidebar-wrapper-manager { margin-left: 0; }
+
+@media (min-width: 768px) {
+    #sidebar-wrapper-manager { margin-left: 0; }
+    #page-content-wrapper-manager { min-width: 0; width: 100%; }
+    #wrapperManager.toggled #sidebar-wrapper-manager { margin-left: -250px; }
+}
+/* ... (các card styles có thể giữ nguyên hoặc tùy chỉnh) ... */
+.card-dashboard-manager .text-xs { font-size: .7rem; font-weight: 700!important; text-transform: uppercase!important;}

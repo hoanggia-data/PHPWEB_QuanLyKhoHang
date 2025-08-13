@@ -1,0 +1,90 @@
+/* admin_style.css */
+body {
+    overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+#wrapper {
+    display: flex;
+    min-height: calc(100vh - 56px); /* 56px là chiều cao footer ví dụ */
+}
+
+#sidebar-wrapper {
+    min-height: 100vh;
+    width: 250px;
+    margin-left: -250px; /* Hidden by default on small screens */
+    transition: margin .25s ease-out;
+    background-color: #343a40; /* Bootstrap dark bg */
+    border-right: 1px solid rgba(0,0,0,.125);
+}
+
+#sidebar-wrapper .sidebar-heading {
+    padding: 0.875rem 1.25rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+#sidebar-wrapper .list-group-item {
+    border: none;
+    border-radius: 0;
+    color: rgba(255,255,255,.75);
+}
+#sidebar-wrapper .list-group-item:hover,
+#sidebar-wrapper .list-group-item.active {
+    background-color: #007bff; /* Bootstrap primary */
+    color: #fff;
+}
+#sidebar-wrapper .list-group-item.active-submenu {
+    background-color: #0056b3; /* Darker shade for active sub-item */
+    color: #fff;
+    font-weight: 500;
+}
+#sidebar-wrapper .list-group-item i.fa-chevron-down {
+    transition: transform 0.2s ease-in-out;
+}
+#sidebar-wrapper .list-group-item[aria-expanded="true"] i.fa-chevron-down {
+    transform: rotate(180deg);
+}
+
+
+#page-content-wrapper {
+    min-width: 0;
+    width: 100%;
+    transition: margin .25s ease-out;
+    background-color: #f8f9fa; /* Light background for content */
+}
+
+#wrapper.toggled #sidebar-wrapper {
+    margin-left: 0;
+}
+
+/* On larger screens, show sidebar by default */
+@media (min-width: 768px) {
+    #sidebar-wrapper {
+        margin-left: 0;
+    }
+    #page-content-wrapper {
+        min-width: 0;
+        width: 100%;
+    }
+    #wrapper.toggled #sidebar-wrapper {
+        margin-left: -250px; /* Hide when toggled */
+    }
+}
+
+/* Card styles for dashboard */
+.card-dashboard {
+    transition: transform .2s;
+}
+.card-dashboard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+}
+.card-icon {
+    font-size: 2.5rem;
+    opacity: 0.3;
+}
+.card .card-body .text-xs {
+    font-size: .7rem;
+    font-weight: 700!important;
+    text-transform: uppercase!important;
+}
